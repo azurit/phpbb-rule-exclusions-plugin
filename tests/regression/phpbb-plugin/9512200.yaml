@@ -18,9 +18,9 @@ tests:
           port: 80
           method: POST
           uri: /configure_reflection
+          version: "HTTP/1.1"
           data: |-
             { "endpoints": [{"method": "GET", "url": "/viewtopic.php?f=47&p=1338&t=1267"}], "body": "Fixed error Call to a member function getName() on null" }
-          version: HTTP/1.1
 
       - input:
           dest_addr: 127.0.0.1
@@ -46,4 +46,4 @@ tests:
           port: 80
           method: PUT
           uri: /reset
-          version: HTTP/1.1
+          version: "HTTP/1.1"
