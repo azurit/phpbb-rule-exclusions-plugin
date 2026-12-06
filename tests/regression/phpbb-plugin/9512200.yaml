@@ -1,0 +1,49 @@
+---
+meta:
+  author: "azurit"
+  description: "phpBB RE Plugin"
+rule_id: 9512200
+tests:
+
+  - test_id: 1
+    desc: FP with PHP error messages in forum
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Content-Type: application/json
+          port: 80
+          method: POST
+          uri: /configure_reflection
+          data: |-
+            { "endpoints": [{"method": "GET", "url": "/viewtopic.php?f=47&p=1338&t=1267"}], "body": "Fixed error Call to a member function getName() on null" }
+          version: HTTP/1.1
+
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: GET
+          version: "HTTP/1.1"
+          uri: "/viewtopic.php?f=47&p=1338&t=1267"
+        output:
+          log:
+            no_expect_ids: [953100]
+
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: OWASP CRS test agent
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Content-Type: application/json
+          port: 80
+          method: PUT
+          uri: /reset
+          version: HTTP/1.1
